@@ -9,13 +9,22 @@ Prioritet: Hög, Medel, Låg.
 |---|---|---|---|
 | D-003 | Hög | Väntar på användaren | Välj bland förslagen i docs/DESIGN.md: namn på vapen, banor, väsen, spellägen. Svara på de öppna frågorna i HANDOFF.md. |
 | F-049 | Medel | Föreslagen | Installera network-kits uppdateringsflöde (`templates/update-network-kit.yml` i network-kit) i `.github/workflows/`, så att nya rättningsversioner av network-kit föreslås av sig själva: flödet lägger versionen på en egen gren, kör network-kits snabbprov och spelets prov och skapar ett ärende med resultatet; agenten för sedan in grenen. Från network-kit 2026-11-19 (ägarens Q13). Vättigt har v0.11.2; senaste är v0.17.0. |
+| B-050 | Hög | Föreslagen | Kodgranskningen (CodeQL, påslagen av ägaren; rapporterat av trythis-infra 2026-12-07) flaggar "Incomplete URL substring sanitization" i spelets kod: kontrollen om sidan körs från GitHub Pages (värdnamnet slutar på github.io) godtar även andra adresser som slutar likadant. Bedömning: ingen verklig säkerhetsrisk, kontrollen styr bara om onlineknappen visas och ger ingen behörighet; däremot död kod sedan Pages stängts. Rättelse: ta bort kontrollen så att onlinespel alltid erbjuds när sidan visas över http/https. |
+| F-051 | Medel | Väntar på network-kit | Kodgranskningen flaggar två fynd i kopian av network-kit: "Creating biased random numbers" (slumptal tas med rest-division, t.ex. i rumskoder) och "Resource exhaustion". Rättas i network-kit (rapporterat av trythis-infra 2026-12-07); därefter tas en ny version in (hör ihop med F-049). |
+| D-052 | Medel | Föreslagen | Webbgrunderna ur agentreglernas WEB.md (regelversion 1.14), se Pending adaptation i HANDOFF.md: egen pil i rullgardinsmenyerna, nedtryckt läge på knappar, fokusring i spelets färger i textfälten. Kräver godkännande (punkt 1.1). |
 | D-012 | Medel | Parkerad | Musik: chiptune möter svensk folkmusik. Utkast 1 av Midsommarpolskan (docs/music/index.html) används tills vidare; användaren är inte helt såld. Tas upp igen när spelet är spelbart. Idéer: låt per bana, musik i lager som följer läget, korta slingor per lag och händelse. |
 
 ## Proposed runs
 
-Prioriterat för: att allt nytt provas på riktiga telefoner innan mer läggs till.
+Prioriterat för: säkerhet och synliga fel först, sedan underhåll.
 
-Inga körningar föreslagna just nu; användarens provspel går först.
+- **A** – standardmodell, medelnivå – Kodgranskningens fynd i spelet
+  - B-050 – Ta bort den gamla GitHub Pages-kontrollen, så att kodgranskningens fynd försvinner och onlinespel alltid erbjuds
+- **B** – standardmodell, medelnivå – Uppdatera network-kit
+  - F-049 – Installera network-kits uppdateringsflöde, så att nya rättningsversioner föreslås av sig själva
+  - F-051 – Ta in network-kits rättelser av kodgranskningens fynd när de finns (väntar på network-kit)
+- **C** – standardmodell, medelnivå – Webbgrunder (punkt 1.1)
+  - D-052 – Egen pil i rullgardinsmenyerna, tydligt nedtryckta knappar och fokusring i spelets färger
 
 Parkerat: D-012 (musik).
 

@@ -1,9 +1,13 @@
 # HANDOFF – Vättigt
 
-Rules version: 1.12 (uppdaterad 2026-11-17: körförslagets format och frågor, Pågår-markeringar)
+Rules version: 1.14 (uppdaterad 2026-12-07: ofärdig kod på arbetsgren, trasig sida återställs med revert, webbgrunder i WEB.md som kräver godkännande; inget annat att ändra i repot)
 Inventory: 2026-11-13
 Project language: svenska (beslut 2026-11-17), både i spelet och i README. Kod, kodkommentarer och commits på engelska.
 Publishing method: Cloudflare Worker från main (arbetsflödet deploy.yml, hemligheten CLOUDFLARE_API_TOKEN, samma nyckel som network-kits demo enligt användarens beslut). Spelet: https://vattigt.l8p1.workers.dev. Arbetsflödet kontrollerar att spelet visas och att rum kan skapas; agentens miljö når inte workers.dev. GitHub Pages är avstängt (2026-11-17; påslaget igen en tid och avstängt av användaren 2026-11-18, kontrollerat med en push).
+
+## Pending adaptation
+
+- Punkt 1.1 (D-052): webbgrunderna i agentreglernas WEB.md. Spelet har redan ingen blå tryckmarkering och fokusring bara för tangentbord på knappar; kvar är egen pil i rullgardinsmenyerna (lagval i eget spel och lobbyn), tydligt nedtryckt läge på knappar och fokusring i spelets färger i textfälten. Ändrar produkten, så den väntar på användarens godkännande.
 
 ## Mål
 
