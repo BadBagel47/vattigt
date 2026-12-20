@@ -5,10 +5,6 @@ Inventory: 2026-11-13
 Project language: svenska (beslut 2026-11-17), både i spelet och i README. Kod, kodkommentarer och commits på engelska.
 Publishing method: Cloudflare Worker från main (arbetsflödet deploy.yml, hemligheten CLOUDFLARE_API_TOKEN, samma nyckel som network-kits demo enligt användarens beslut). Spelet: https://vattigt.l8p1.workers.dev. Arbetsflödet kontrollerar att spelet visas och att rum kan skapas; agentens miljö når inte workers.dev. GitHub Pages är avstängt (2026-11-17; påslaget igen en tid och avstängt av användaren 2026-11-18, kontrollerat med en push).
 
-## Pending adaptation
-
-- Punkt 1.1 (D-052): webbgrunderna i agentreglernas WEB.md. Spelet har redan ingen blå tryckmarkering och fokusring bara för tangentbord på knappar; kvar är egen pil i rullgardinsmenyerna (lagval i eget spel och lobbyn), tydligt nedtryckt läge på knappar och fokusring i spelets färger i textfälten. Ändrar produkten, så den väntar på användarens godkännande.
-
 ## Mål
 
 Vättigt är ett turbaserat artillerispel i samma genre som klassiska Worms, med egen identitet: spelfigurerna är vättar ur svensk folktro, banorna bygger på svenska miljöer och vapnen har svenskklingande namn. Grafiken är pixelgrafik med modern känsla.
@@ -19,7 +15,7 @@ Vättigt är ett turbaserat artillerispel i samma genre som klassiska Worms, med
 - Cloudflare (F-014): en Worker serverar spelet och kör rummen (network-kit v0.11.2, kopia i `vendor/network-kit`, rum i EU) på https://vattigt.l8p1.workers.dev. Publiceras från main av arbetsflödet `deploy.yml`.
 - Provat: spel över nätet mellan två emulerade telefoner mot en lokal rumsserver (samma match hos båda, omladdning, värdbyte), och av användaren på Cloudflare 2026-11-17: multiplayer fungerar.
 - Känd begränsning: har ett lag ingen ansluten spelare går dess tur ut av sig själv (45 sekunder).
-- Spelbara banor (Midsommarängen, Kobbarna, Trollskogen, Gruvan) med egna material och regler, eget spel och lagbyggare (D-018, D-019). Sju vapen (F-023). Online väljer rumsägaren bana, stämning, lag och inställningar (F-021). Flyttblock som rullar, gruvvagn och dimma (F-022). Lådor (F-024, av/på F-028), femton vapen i en vapenmeny (F-025, F-027), Borås-stämpeln med Enkel biljett till Borås (D-010) och banan Borås med Knallen (D-026). Metspöt (F-029), datormotståndare i tre nivåer (F-030), network-kit v0.5.1 (F-031) och typsnitten i spelet (D-006). Allt 2026-11-17. Spelläget Kubb (F-032), pratbubblor på dialekt (F-033) och banorna Fjället och Takåsarna (F-034), 2026-11-18. Siktning med pil upp och ner (F-038) och reglage för styrkan (F-039). network-kit v0.6.0 (F-040): tappad kontakt märks på ungefär 5 sekunder, och den vars tur det är tar över först om den som kör matchen försvinner. Spellägena Boet och Stången (F-035). Banorna Raukarna och Slätten (F-036): nio banor totalt. Valbara regler Lagom-zonen och Jantelagen (F-037). network-kit med rumskoder på 6 tecken (F-042), nu v0.11.2 (F-046). Delningsskärmen omgjord (F-044). Nya kontroller (D-047, B-048). Banorna Älven och Villaområdet (F-041): elva banor. Kopplat till network-kits adminsida som spelet `vattigt` (F-043).
+- Spelbara banor (Midsommarängen, Kobbarna, Trollskogen, Gruvan) med egna material och regler, eget spel och lagbyggare (D-018, D-019). Sju vapen (F-023). Online väljer rumsägaren bana, stämning, lag och inställningar (F-021). Flyttblock som rullar, gruvvagn och dimma (F-022). Lådor (F-024, av/på F-028), femton vapen i en vapenmeny (F-025, F-027), Borås-stämpeln med Enkel biljett till Borås (D-010) och banan Borås med Knallen (D-026). Metspöt (F-029), datormotståndare i tre nivåer (F-030), network-kit v0.5.1 (F-031) och typsnitten i spelet (D-006). Allt 2026-11-17. Spelläget Kubb (F-032), pratbubblor på dialekt (F-033) och banorna Fjället och Takåsarna (F-034), 2026-11-18. Siktning med pil upp och ner (F-038) och reglage för styrkan (F-039). network-kit v0.6.0 (F-040): tappad kontakt märks på ungefär 5 sekunder, och den vars tur det är tar över först om den som kör matchen försvinner. Spellägena Boet och Stången (F-035). Banorna Raukarna och Slätten (F-036): nio banor totalt. Valbara regler Lagom-zonen och Jantelagen (F-037). network-kit med rumskoder på 6 tecken (F-042), nu v0.11.2 (F-046). Delningsskärmen omgjord (F-044). Nya kontroller (D-047, B-048). Banorna Älven och Villaområdet (F-041): elva banor. Kopplat till network-kits adminsida som spelet `vattigt` (F-043). wrangler 4.176.0 (B-053), network-kits uppdateringsflöde (F-049), webbgrunder (D-052), 2026-12-20.
 - Grundreglerna står i [docs/RULES.md](docs/RULES.md) (D-009). Hur onlinedelen fungerar står i [docs/NETWORK.md](docs/NETWORK.md).
 
 ## Nästa steg
@@ -62,6 +58,7 @@ Vättigt är ett turbaserat artillerispel i samma genre som klassiska Worms, med
 - 2026-11-18: Rumskoderna får 6 tecken (network-kit v0.8.0 standard) i stället för 4 (svar på Q9).
 - 2026-11-18: Kontrollerna (Q11, D-047): Handkontroll (kors till vänster för gå och sikta; stor rund Skjut som hålls in för styrka och Hoppa till höger; meny och ljud som små ikoner), med den smala vapenknappen från förslag 2 och styrkemätaren under vapenknappen. Bild i docs/controls/index.html.
 - 2026-11-18: Inga anonyma mätningar av anslutningen tills vidare (Q10, rekommendationen godkänd).
+- 2026-12-20: Webbgrunderna i WEB.md godkända (punkt 1.1, "Kör alla"): punkterna 1–2 gjorda (D-052). Senare tillagda punkter i WEB.md är ett eget förslag (D-054).
 - 2026-11-16: Musiken är chiptune som möter svensk folkmusik. Agenten komponerar och producerar allt (ljudet skapas i webbläsaren, inga riktiga instrument); användaren lyssnar och styr.
 - 2026-11-17: Mobil först: spelet byggs för pekskärm och liggande läge; tangentbord och mus kommer sedan.
 - 2026-11-17: Spelet är på svenska.
@@ -81,6 +78,8 @@ Vättigt är ett turbaserat artillerispel i samma genre som klassiska Worms, med
 - Ingen juridisk säkerhet utlovas. Frågor om varumärken kan behöva juridisk rådgivning (PRV är officiell källa).
 
 ## Miljö och begränsningar (2026-11-13)
+
+- 2026-12-20: agentens miljö får inte läsa repots säkerhetslarm eller säkerhetsinställningar (kodgranskning, Dependabot, hemlighetsskanning) via GitHubs API; kodgranskningens fynd kommer via trythis-infra.
 
 - Agenten kan pusha direkt till main.
 - GitHubs GraphQL-API är inte tillgängligt i agentens miljö; REST fungerar.

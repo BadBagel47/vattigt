@@ -8,25 +8,19 @@ Prioritet: Hög, Medel, Låg.
 | ID | Prio | Status | Beskrivning |
 |---|---|---|---|
 | D-003 | Hög | Väntar på användaren | Välj bland förslagen i docs/DESIGN.md: namn på vapen, banor, väsen, spellägen. Svara på de öppna frågorna i HANDOFF.md. |
-| F-049 | Medel | Pågår (2026-12-20, session Vättigt, main) | Installera network-kits uppdateringsflöde (`templates/update-network-kit.yml` i network-kit) i `.github/workflows/`, så att nya rättningsversioner av network-kit föreslås av sig själva: flödet lägger versionen på en egen gren, kör network-kits snabbprov och spelets prov och skapar ett ärende med resultatet; agenten för sedan in grenen. Från network-kit 2026-11-19 (ägarens Q13). Vättigt har v0.11.2; senaste är v0.17.0. |
-| B-050 | Hög | Pågår (2026-12-20, session Vättigt, main) | Kodgranskningen (CodeQL, påslagen av ägaren; rapporterat av trythis-infra 2026-12-07) flaggar "Incomplete URL substring sanitization" i spelets kod: kontrollen om sidan körs från GitHub Pages (värdnamnet slutar på github.io) godtar även andra adresser som slutar likadant. Bedömning: ingen verklig säkerhetsrisk, kontrollen styr bara om onlineknappen visas och ger ingen behörighet; däremot död kod sedan Pages stängts. Rättelse: ta bort kontrollen så att onlinespel alltid erbjuds när sidan visas över http/https. |
 | F-051 | Medel | Väntar på network-kit | Kodgranskningen flaggar två fynd i kopian av network-kit: "Creating biased random numbers" (slumptal tas med rest-division, t.ex. i rumskoder) och "Resource exhaustion". Rättas i network-kit (rapporterat av trythis-infra 2026-12-07); därefter tas en ny version in (hör ihop med F-049). |
-| D-052 | Medel | Pågår (2026-12-20, session Vättigt, main) | Webbgrunderna ur agentreglernas WEB.md (regelversion 1.14), se Pending adaptation i HANDOFF.md: egen pil i rullgardinsmenyerna, nedtryckt läge på knappar, fokusring i spelets färger i textfälten. Kräver godkännande (punkt 1.1). |
-| B-053 | Hög | Pågår (2026-12-20, session Vättigt, main) | Utvecklings- och publiceringsverktyget wrangler (4.162.0) drar in sårbara versioner av ws (GHSA-37g9-w4hg-h9qr, high) och semver (moderate) via miniflare. Gäller bara verktyget, inte det som körs i Workern. Rättat från wrangler 4.171 (rapporterat av INFRA 2026-12-20; Bricks kör 4.176.0 utan problem). Rättelse: uppdatera wrangler till senaste, kör testerna och en provpublicering (dry-run) och kontrollera att npm audit är ren. |
+| F-055 | Medel | Förslag | Ta in network-kit v0.22.0 (Vättigt har v0.11.2): fler gränser mot överbelastning, rum som stängs när ingen tar emot, rättelser. Läs uppgraderingsguiderna 0.12–0.22 först. Hör ihop med F-051. |
+| D-054 | Låg | Förslag | Resten av webbgrunderna i agentreglernas WEB.md (regelversion 1.16–1.18), som kom efter D-052: pilar och symboler som SVG eller centrerade på texten (spelets ▲ ▼ ◀ ▶ ♪ ☰), siffror med lika bredd, mobilgrunder (ingen zoom i textfält, dvh, hack och hemlinje), tillgänglighet (tryckytor, minskad rörelse) och en granskning av gränssnittets kvalitet. Ändrar produkten, kräver godkännande. |
 | D-012 | Medel | Parkerad | Musik: chiptune möter svensk folkmusik. Utkast 1 av Midsommarpolskan (docs/music/index.html) används tills vidare; användaren är inte helt såld. Tas upp igen när spelet är spelbart. Idéer: låt per bana, musik i lager som följer läget, korta slingor per lag och händelse. |
 
 ## Proposed runs
 
-Prioriterat för: säkerhet och synliga fel först, sedan underhåll.
+Prioriterat för: underhåll och säkerhet först, sedan finputs.
 
-- **A** – standardmodell, medelnivå – Säkerhetsfynd
-  - B-053 – Uppdatera publiceringsverktyget till en version utan de kända säkerhetshålen
-  - B-050 – Ta bort den gamla GitHub Pages-kontrollen, så att kodgranskningens fynd försvinner och onlinespel alltid erbjuds
-- **B** – standardmodell, medelnivå – Uppdatera network-kit
-  - F-049 – Installera network-kits uppdateringsflöde, så att nya rättningsversioner föreslås av sig själva
-  - F-051 – Ta in network-kits rättelser av kodgranskningens fynd när de finns (väntar på network-kit)
-- **C** – standardmodell, medelnivå – Webbgrunder (punkt 1.1)
-  - D-052 – Egen pil i rullgardinsmenyerna, tydligt nedtryckta knappar och fokusring i spelets färger
+- **A** – standardmodell, medelnivå – Ny version av network-kit
+  - F-055 – Ta in network-kit v0.22 (Vättigt har v0.11.2): fler skydd mot överbelastning och rättelser; när network-kit rättat kodgranskningens fynd tas de in samtidigt (F-051)
+- **B** – standardmodell, medelnivå – Resten av webbgrunderna
+  - D-054 – Symboler som bilder, mobil- och tillgänglighetsgrunder och en granskning av gränssnittet
 
 Parkerat: D-012 (musik).
 
@@ -34,6 +28,10 @@ Parkerat: D-012 (musik).
 
 | ID | Klart | Beskrivning |
 |---|---|---|
+| B-053 | 2026-12-20 | Publiceringsverktyget wrangler uppdaterat från 4.162.0 till 4.176.0; inga kända säkerhetshål kvar bland verktygen (npm audit ren). Prov, snabbprov och provpublicering gick igenom. |
+| B-050 | 2026-12-20 | Den gamla GitHub Pages-kontrollen borttagen: kodgranskningens fynd i spelets kod borde försvinna vid nästa genomsökning, och onlinespel erbjuds alltid. |
+| F-049 | 2026-12-20 | network-kits uppdateringsflöde installerat: en gång om dagen letar det efter rättningsversioner av network-kit, lägger dem på en egen gren med prov och öppnar ett ärende. Nya funktionsversioner aviseras bara. |
+| D-052 | 2026-12-20 | Webbgrunderna (punkt 1.1): ingen blå tryckmarkering, fokusring bara för tangentbord, textfälten visar alltid var man skriver, knappar ser nedtryckta ut, egen pil i rullgardinsmenyerna. |
 | F-043 | 2026-11-18 | Spelet kopplat till network-kits adminsida (Nya spelare av/på, tidsstyrning, nödstopp, dagsbudget, spellänkar) och adminsidans meddelanden visas i spelet, på svenska för de fasta meddelandena. Inga mätningar av anslutningen. |
 | F-041 | 2026-11-18 | Banorna Älven (flytande stockar som driver mellan turerna, en damm som brister och höjer vattnet) och Villaområdet (studsmatta som kastar tillbaka allt, robotgräsklippare). Elva banor totalt. |
 | D-047 | 2026-11-18 | Nya kontroller: kors till vänster (◀ ▶ gå, ▲ ▼ sikta), meny och ljud som små ikoner, smal vapenknapp med styrkemätaren under, stor rund Skjut som hålls in för styrka och Hoppa bredvid. Dra i bilden ställer bara vinkeln. Tangentbordet: håll in Enter. |

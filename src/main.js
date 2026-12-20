@@ -582,7 +582,8 @@ function svClosed(reason, until) {
 try {
   watchNotices(SERVER, { fetchStatus: async () => { const st = await NetworkRoom.status(SERVER); return { ...st, notices: (st?.notices || []).map(svNotice) }; } });
 } catch (e) { /* no notices: the game still works */ }
-const canOnline = /^https?:$/.test(location.protocol) && !location.hostname.endsWith('github.io');
+// Online play needs the game's own Worker; the page is only served from there (GitHub Pages is off, B-050).
+const canOnline = /^https?:$/.test(location.protocol);
 $('goNet').hidden = !canOnline;
 let invite = readShareLink(location.hash);
 if (invite) forgetShareKey();
