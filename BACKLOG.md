@@ -12,13 +12,15 @@ Prioritet: Hög, Medel, Låg.
 | B-050 | Hög | Föreslagen | Kodgranskningen (CodeQL, påslagen av ägaren; rapporterat av trythis-infra 2026-12-07) flaggar "Incomplete URL substring sanitization" i spelets kod: kontrollen om sidan körs från GitHub Pages (värdnamnet slutar på github.io) godtar även andra adresser som slutar likadant. Bedömning: ingen verklig säkerhetsrisk, kontrollen styr bara om onlineknappen visas och ger ingen behörighet; däremot död kod sedan Pages stängts. Rättelse: ta bort kontrollen så att onlinespel alltid erbjuds när sidan visas över http/https. |
 | F-051 | Medel | Väntar på network-kit | Kodgranskningen flaggar två fynd i kopian av network-kit: "Creating biased random numbers" (slumptal tas med rest-division, t.ex. i rumskoder) och "Resource exhaustion". Rättas i network-kit (rapporterat av trythis-infra 2026-12-07); därefter tas en ny version in (hör ihop med F-049). |
 | D-052 | Medel | Föreslagen | Webbgrunderna ur agentreglernas WEB.md (regelversion 1.14), se Pending adaptation i HANDOFF.md: egen pil i rullgardinsmenyerna, nedtryckt läge på knappar, fokusring i spelets färger i textfälten. Kräver godkännande (punkt 1.1). |
+| B-053 | Hög | Föreslagen | Utvecklings- och publiceringsverktyget wrangler (4.162.0) drar in sårbara versioner av ws (GHSA-37g9-w4hg-h9qr, high) och semver (moderate) via miniflare. Gäller bara verktyget, inte det som körs i Workern. Rättat från wrangler 4.171 (rapporterat av INFRA 2026-12-20; Bricks kör 4.176.0 utan problem). Rättelse: uppdatera wrangler till senaste, kör testerna och en provpublicering (dry-run) och kontrollera att npm audit är ren. |
 | D-012 | Medel | Parkerad | Musik: chiptune möter svensk folkmusik. Utkast 1 av Midsommarpolskan (docs/music/index.html) används tills vidare; användaren är inte helt såld. Tas upp igen när spelet är spelbart. Idéer: låt per bana, musik i lager som följer läget, korta slingor per lag och händelse. |
 
 ## Proposed runs
 
 Prioriterat för: säkerhet och synliga fel först, sedan underhåll.
 
-- **A** – standardmodell, medelnivå – Kodgranskningens fynd i spelet
+- **A** – standardmodell, medelnivå – Säkerhetsfynd
+  - B-053 – Uppdatera publiceringsverktyget till en version utan de kända säkerhetshålen
   - B-050 – Ta bort den gamla GitHub Pages-kontrollen, så att kodgranskningens fynd försvinner och onlinespel alltid erbjuds
 - **B** – standardmodell, medelnivå – Uppdatera network-kit
   - F-049 – Installera network-kits uppdateringsflöde, så att nya rättningsversioner föreslås av sig själva
